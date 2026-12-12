@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Índice de APS · Minas Gerais 2022–2024</title>
+<meta name="description" content="Consulta pública do índice sintético da Atenção Primária à Saúde nos 853 municípios de Minas Gerais, 2022–2024.">
+<style>
+:root{
+  --bg:#f6f8f7; --card:#ffffff; --ink:#15302b; --muted:#56706a; --line:#dbe5e1; --soft:#eef4f1;
+  --accent:#22554d; --accent2:#538e82; --good:#2f7d4f; --bad:#b4532a; --warn:#a66a00; --warnbg:#fff4dc;
+  --q1:#edf3ee; --q2:#cdddcb; --q3:#96bbac; --q4:#538e82; --q5:#22554d;
+  --shadow:0 1px 2px rgba(20,48,43,.06),0 4px 14px rgba(20,48,43,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f1a18; --card:#16231f; --ink:#e4efeb; --muted:#9db4ad; --line:#2a3c37; --soft:#1c2c28;
+    --accent:#7fc0b0; --accent2:#5ea394; --good:#6cc48f; --bad:#f08a5d; --warn:#f0b54a; --warnbg:#3a2e12;
+    --q1:#2a3a36; --q2:#3e5a52; --q3:#5c8a7c; --q4:#86b8a8; --q5:#c3e6da; --shadow:none;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header.hero{background:linear-gradient(135deg,#1b4a43,#2f6f63);color:#fff;padding:28px 0 34px}
+header.hero h1{margin:0 0 6px;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.2}
+header.hero p{margin:0 0 18px;max-width:760px;opacity:.92}
+nav.top{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px;font-size:.92rem}
+nav.top a{color:#d7efe8;text-decoration:none;border-bottom:1px solid transparent}
+nav.top a:hover{border-color:#d7efe8}
+.search{position:relative;max-width:620px}
+.search input{width:100%;padding:14px 16px 14px 44px;border-radius:12px;border:0;font-size:1.05rem;color:#15302b;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--card);color:var(--ink);border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line);z-index:30;max-height:320px;overflow:auto;display:none}
+.sugg button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:10px 14px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.sugg button:hover,.sugg button.on{background:var(--soft)}
+.sugg small{color:var(--muted)}
+.hint{margin-top:10px;font-size:.88rem;opacity:.9}
+.hint button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:3px 10px;margin:2px 4px 2px 0;cursor:pointer;font:inherit;font-size:.85rem}
+main section{margin:26px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+h2{font-size:1.35rem;margin:0 0 4px}
+h3{font-size:1.05rem;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.grid{display:grid;gap:16px}
+@media(min-width:860px){.g3{grid-template-columns:1.1fr 1fr 1fr}.g2{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--soft);border-radius:12px;padding:14px 16px}
+.kpi .lbl{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi .val{font-size:2.3rem;font-weight:700;line-height:1.1}
+.kpi .val small{font-size:1rem;font-weight:500;color:var(--muted)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid rgba(0,0,0,.08)}
+.q1{background:var(--q1);color:#15302b}.q2{background:var(--q2);color:#15302b}.q3{background:var(--q3);color:#15302b}
+.q4{background:var(--q4);color:#fff}.q5{background:var(--q5);color:#fff}
+@media (prefers-color-scheme: dark){.q1,.q2{color:#e4efeb}.q3,.q4,.q5{color:#0f1a18}}
+.muni-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.muni-head h2{font-size:1.6rem}
+.muni-head .meta{color:var(--muted)}
+.rankbar{position:relative;height:30px;margin:10px 0 4px}
+.rankbar .axis{position:absolute;left:0;right:0;top:13px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--q5),var(--q3),var(--q1))}
+.rankbar .ci{position:absolute;top:7px;height:16px;border-radius:8px;background:rgba(34,85,77,.25);border:2px solid var(--accent)}
+.rankbar .pt{position:absolute;top:4px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.rankbar .cmp{background:var(--bad)}
+.ticks{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
+.dimrow{display:grid;grid-template-columns:92px 1fr 54px;gap:8px;align-items:center;margin:8px 0;font-size:.92rem}
+.dimbar{position:relative;height:16px;background:var(--soft);border-radius:8px}
+.dimbar .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--muted);opacity:.6}
+.dimbar .b{position:absolute;top:2px;height:12px;border-radius:6px}
+.dimbar .b.pos{background:var(--good)}.dimbar .b.neg{background:var(--bad)}
+.dimbar .b.c{top:9px;height:6px;opacity:.55;background:var(--ink)}
+.dimlegend{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-left:100px;margin-right:62px}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.grp td{background:var(--soft);font-weight:700;font-size:.85rem;color:var(--accent)}
+.ind small{display:block;color:var(--muted);font-size:.8rem;line-height:1.35}
+.tag{font-size:.78rem;font-weight:600;white-space:nowrap}
+.tag.up{color:var(--good)}.tag.down{color:var(--bad)}.tag.eq{color:var(--muted)}
+.alert{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 12px;border-radius:8px;font-size:.9rem;margin:12px 0}
+.note{font-size:.85rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+.cmpbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 14px}
+.cmpbox .search{flex:1;min-width:240px;max-width:420px}
+.cmpbox .search input{box-shadow:none;border:1px solid var(--line);padding:9px 12px 9px 36px;font-size:.95rem;background:var(--card);color:var(--ink)}
+.cmpbox .search svg{left:11px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit;font-size:.9rem}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--card);color:var(--ink);padding:8px 12px;cursor:pointer;font:inherit;font-size:.9rem}
+.seg button.on{background:var(--accent);color:#fff}
+.mapwrap{position:relative}
+#map{width:100%;height:auto;display:block}
+#map path{stroke:#ffffff;stroke-width:.35;cursor:pointer;transition:opacity .1s}
+@media (prefers-color-scheme: dark){#map path{stroke:#0f1a18}}
+#map path:hover{stroke:var(--ink);stroke-width:1.2}
+#map path.sel{stroke:#d1372a;stroke-width:2.2}
+#map path.cmpsel{stroke:#f08a5d;stroke-width:2.2;stroke-dasharray:3 2}
+#map path.dim{opacity:.25}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:8px;padding:6px 10px;font-size:.85rem;display:none;white-space:nowrap;z-index:5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.85rem;margin-top:10px}
+.legend span.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid rgba(0,0,0,.1)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.filters input[type=search],.filters select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.92rem;background:var(--card);color:var(--ink)}
+.filters input[type=search]{min-width:220px;flex:1}.filters label{display:inline-flex;align-items:center;gap:6px}
+#tbl th{cursor:pointer;user-select:none;white-space:nowrap}
+#tbl th .ar{opacity:.5;font-size:.7rem}
+#tbl tbody tr{cursor:pointer}
+#tbl tbody tr:hover{background:var(--soft)}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:.9rem}
+.learn{display:grid;gap:14px}
+@media(min-width:760px){.learn{grid-template-columns:1fr 1fr}}
+.learn .card p{margin:.3em 0}
+.learn .ico{font-size:1.3rem;margin-right:6px}
+details{border-top:1px solid var(--line);padding:10px 0}
+details summary{cursor:pointer;font-weight:600}
+footer{color:var(--muted);font-size:.88rem;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:30px}
+code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.88em}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="top" aria-label="Seções">
+      <a href="#ficha">Município</a><a href="#mapa">Mapa</a><a href="#tabela">Tabela e filtros</a><a href="#contexto">Índice e contexto</a><a href="#como-ler">Como ler</a><a href="#sobre">Sobre</a>
+    </nav>
+    <h1>Atenção Primária à Saúde nos municípios de Minas Gerais</h1>
+    <p>Índice sintético de desempenho da APS (2022–2024) para os 853 municípios, com estrutura, processo e resultado. Digite o nome de um município para ver a ficha completa, os indicadores e a comparação com o estado.</p>
+    <div class="search" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15302b" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="q">Buscar município</label>
+      <input id="q" type="search" placeholder="Buscar município (ex.: Lavras, Ijaci, Belo Horizonte)" autocomplete="off">
+      <div class="sugg" id="sugg" role="listbox"></div>
+    </div>
+    <div class="hint">Exemplos:
+      <button data-c="3138203">Lavras</button><button data-c="3130408">Ijaci</button><button data-c="3106200">Belo Horizonte</button><button data-c="3170206">Uberlândia</button><button data-c="3136702">Juiz de Fora</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="ficha" aria-live="polite">
+    <div class="card empty" id="ficha-vazia">
+      <h2>Escolha um município</h2>
+      <p>Use a busca acima, clique no mapa ou em uma linha da tabela.</p>
+    </div>
+    <div class="card" id="ficha-cheia" hidden></div>
+  </section>
+
+  <section id="mapa">
+    <div class="card">
+      <h2>Mapa de Minas Gerais</h2>
+      <p class="sub">Cores mais escuras indicam escores mais altos. Passe o mouse para ver o nome e clique para abrir a ficha.</p>
+      <div class="filters">
+        <div class="seg" id="maplayer" role="group" aria-label="Camada do mapa">
+          <button data-l="i" class="on">Índice geral</button><button data-l="0">Estrutura</button><button data-l="1">Processo</button><button data-l="2">Resultado</button><button data-l="r4">Registro de óbitos</button>
+        </div>
+      </div>
+      <div class="filters">
+        <span class="note">Contexto socioeconômico:</span>
+        <div class="seg" id="maplayer2" role="group" aria-label="Camada de contexto">
+          <button data-l="x0">Analfabetismo</button><button data-l="x1">CadÚnico</button><button data-l="x2">Saneamento</button><button data-l="x3">Baixa renda</button>
+        </div>
+      </div>
+      <div class="mapwrap"><svg id="map" role="img" aria-label="Mapa dos municípios de Minas Gerais por quintil"></svg><div class="tip" id="tip"></div></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <section id="tabela">
+    <div class="card">
+      <h2>Tabela dos 853 municípios</h2>
+      <p class="sub">Filtre por nome, porte e quintil, e ordene clicando no título da coluna. Clique em um município para abrir a ficha.</p>
+      <div class="filters">
+        <input id="tq" type="search" placeholder="Filtrar por nome…" aria-label="Filtrar por nome">
+        <select id="tporte" aria-label="Porte populacional">
+          <option value="">Todos os portes</option><option value="1">Até 10 mil hab.</option><option value="2">10 a 20 mil</option><option value="3">20 a 50 mil</option><option value="4">50 a 100 mil</option><option value="5">Mais de 100 mil</option>
+        </select>
+        <select id="tquint" aria-label="Quintil do índice">
+          <option value="">Todos os quintis</option><option value="5">5º quintil (escores mais altos)</option><option value="4">4º quintil</option><option value="3">3º quintil</option><option value="2">2º quintil</option><option value="1">1º quintil (escores mais baixos)</option>
+        </select>
+        <label class="note"><input type="checkbox" id="talert"> só com alerta no registro de óbitos</label>
+        <label class="note"><input type="checkbox" id="tctx"> mostrar colunas de contexto</label>
+      </div>
+      <div class="scroll"><table id="tbl"><thead><tr>
+        <th data-k="n">Município <span class="ar"></span></th>
+        <th data-k="p" class="num">População <span class="ar"></span></th>
+        <th data-k="i" class="num">Índice <span class="ar"></span></th>
+        <th data-k="q">Quintil <span class="ar"></span></th>
+        <th data-k="r" class="num">Posição <span class="ar"></span></th>
+        <th data-k="d0" class="num">Estrutura <span class="ar"></span></th>
+        <th data-k="d1" class="num">Processo <span class="ar"></span></th>
+        <th data-k="d2" class="num">Resultado <span class="ar"></span></th>
+        <th data-k="x0" class="num ctx">Analfab. (%) <span class="ar"></span></th>
+        <th data-k="x1" class="num ctx">CadÚnico /100 <span class="ar"></span></th>
+        <th data-k="x2" class="num ctx">Saneam. (%) <span class="ar"></span></th>
+        <th data-k="x3" class="num ctx">Baixa renda (%) <span class="ar"></span></th>
+      </tr></thead><tbody></tbody></table></div>
+      <div class="pager"><span id="pinfo"></span><button class="btn" id="prev">‹ Anterior</button><button class="btn" id="next">Próxima ›</button></div>
+      <p class="note">Estrutura, processo e resultado estão em escore padronizado: 0 é a média de Minas Gerais; valores positivos são melhores que a média.</p>
+    </div>
+  </section>
+
+  <section id="contexto">
+    <div class="card">
+      <h2>Índice e contexto socioeconômico</h2>
+      <p class="sub">Cada ponto é um município. Escolha o eixo horizontal (contexto) e o vertical (índice ou dimensão). O município aberto na ficha aparece destacado.</p>
+      <div class="filters">
+        <label class="note">Contexto (eixo horizontal):
+          <select id="sx"><option value="0">Analfabetismo, 15 anos ou mais (%)</option><option value="1">Inscritos no CadÚnico por 100 residentes</option><option value="2">Cobertura média de saneamento (%)</option><option value="3" selected>Baixa renda censitária (%)</option></select></label>
+        <label class="note">APS (eixo vertical):
+          <select id="sy"><option value="i">Índice geral (0 a 100)</option><option value="0" selected>Dimensão estrutura</option><option value="1">Dimensão processo</option><option value="2">Dimensão resultado</option></select></label>
+        <label class="note"><input type="checkbox" id="sporte"> colorir por porte</label>
+      </div>
+      <svg id="scatter" viewBox="0 0 760 380" role="img" aria-label="Gráfico de dispersão entre contexto e APS" style="width:100%;height:auto"></svg>
+      <p id="srho" class="note"></p>
+      <h3 style="margin-top:18px">O que o artigo encontrou</h3>
+      <div class="scroll"><table id="assoc"><thead><tr><th>Relação</th><th class="num">Correlação simples</th><th class="num">Descontando o porte</th><th>Leitura</th></tr></thead><tbody></tbody></table></div>
+      <p class="note">Correlação de Spearman: vai de −1 a +1; perto de 0 indica pouca relação. "Descontando o porte" compara municípios de tamanho parecido, porque o porte influencia tanto o contexto quanto a APS. Associações não indicam causa.</p>
+    </div>
+  </section>
+
+  <section id="como-ler">
+    <h2>Como ler os resultados</h2>
+    <p class="sub">Um guia rápido para interpretar a ficha de cada município.</p>
+    <div class="learn">
+      <div class="card"><h3><span class="ico">🧮</span>O que é o índice</h3>
+        <p>Um número de 0 a 100 que resume nove indicadores públicos da Atenção Primária, organizados em três dimensões com o mesmo peso. Ele é <b>relativo</b>: 100 é o maior escore observado em Minas Gerais e 0, o menor. Não é uma nota de qualidade absoluta.</p></div>
+      <div class="card"><h3><span class="ico">🧱</span>As três dimensões</h3>
+        <p><b>Estrutura</b>: equipes de Saúde da Família, médicos e enfermeiros por habitante.<br><b>Processo</b>: cuidado no pré-natal.<br><b>Resultado</b>: mortalidade infantil, internações evitáveis, mortalidade prematura por doenças crônicas e baixo peso ao nascer.</p></div>
+      <div class="card"><h3><span class="ico">🎚️</span>Quintis</h3>
+        <p>Os 853 municípios foram ordenados e divididos em cinco grupos de mesmo tamanho. O 1º quintil reúne os 20% com escores mais baixos; o 5º, os 20% com escores mais altos.</p></div>
+      <div class="card"><h3><span class="ico">📏</span>Posição e intervalo</h3>
+        <p>A posição vai de 1 (maior escore) a 853. Como os dados de municípios pequenos variam muito de um ano para outro, mostramos também o <b>intervalo provável de posição</b> (95%). Se os intervalos de dois municípios se sobrepõem, a diferença entre eles não deve ser interpretada como real.</p></div>
+      <div class="card"><h3><span class="ico">🪄</span>Valor observado e valor ajustado</h3>
+        <p>Em municípios com poucos nascimentos ou óbitos, um único evento muda muito a taxa. O <b>valor ajustado</b> (suavização bayesiana empírica) aproxima essas taxas da média estadual na medida da incerteza. É o valor ajustado que entra no índice.</p></div>
+      <div class="card"><h3><span class="ico">⚠️</span>Alerta de registro de óbitos</h3>
+        <p>A proporção de óbitos com causa mal definida (R4) mede a qualidade do registro. Quando ela é alta, menos óbitos são atribuídos a doenças crônicas e a mortalidade prematura parece menor do que é. Por isso, R4 fica fora do índice e aparece como alerta; a mortalidade prematura é corrigida.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Perguntas frequentes</h3>
+      <details><summary>Posso usar o índice para comparar meu município com o vizinho?</summary><p>Com cuidado. Compare os intervalos de posição: se eles se sobrepõem, a diferença não é conclusiva. Vale mais olhar os indicadores e as dimensões de cada um.</p></details>
+      <details><summary>Por que municípios pequenos aparecem com estrutura alta?</summary><p>A densidade de profissionais por habitante tende a ser maior em municípios pequenos. Além disso, um profissional cadastrado em mais de um município conta em cada um deles. A densidade mede presença cadastrada, não carga horária.</p></details>
+      <details><summary>O índice serve para definir metas ou distribuir recursos?</summary><p>Ainda não. Ele é um instrumento de exploração e diagnóstico. Antes desse uso seriam necessárias validação externa e avaliação com gestores.</p></details>
+      <details><summary>De onde vêm os dados?</summary><p>CNES, SIM, SINASC, SIH/SUS, RIPSA, IBGE (Censo 2022) e VIS Data/MDS, agregados para o triênio 2022–2024 pela soma dos numeradores e dos denominadores anuais.</p></details>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="card">
+      <h2>Sobre esta página</h2>
+      <p>Página de consulta dos resultados do artigo <i>Desempenho da Atenção Primária à Saúde nos municípios de Minas Gerais: construção e avaliação de um índice sintético</i>, de José Rodrigues Teixeira (Programa de Pós-Graduação em Administração, Universidade Federal de Lavras).</p>
+      <p><b>Como citar:</b> TEIXEIRA, J. R. <i>Índice de Atenção Primária à Saúde – Minas Gerais, 2022–2024: página de consulta</i>. Lavras, 2026.</p>
+      <p class="note">© 2026 José Rodrigues Teixeira. Todos os direitos reservados. A reprodução dos resultados exige citação da fonte. Fontes primárias: CNES, SIM, SINASC, SIH/SUS, RIPSA, IBGE e VIS Data/MDS. Malha municipal e nomes: IBGE.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Programa de Pós-Graduação em Administração – Universidade Federal de Lavras. Página de consulta do artigo “Desempenho da Atenção Primária à Saúde nos municípios de Minas Gerais: construção e avaliação de um índice sintético”.</div></footer>
+
+<script src="assets/dados.js"></script>
+<script>
+(function(){
+const D = window.DADOS, M = D.municipios;
+const byC = Object.fromEntries(M.map(m => [m.c, m]));
+const fmt = (v, d=1) => v.toLocaleString('pt-BR', {minimumFractionDigits:d, maximumFractionDigits:d});
+const fmtI = v => v.toLocaleString('pt-BR');
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+M.forEach(m => { m.k = norm(m.n); m.porte = m.p<=10000?1:m.p<=20000?2:m.p<=50000?3:m.p<=100000?4:5; m.alert = m.o[8] > D.r4_p75; });
+const PORTE = ['','até 10 mil hab.','10 a 20 mil hab.','20 a 50 mil hab.','50 a 100 mil hab.','mais de 100 mil hab.'];
+const QTXT = ['', 'entre os 20% com escores mais baixos', 'abaixo da metade do estado', 'na faixa intermediária do estado', 'acima da metade do estado', 'entre os 20% com escores mais altos'];
+const IND = [
+ {id:'E1',dim:0,nome:'Equipes de Saúde da Família',un:'por 10 mil hab.',dir:1,d:2,desc:'Média mensal de equipes cadastradas por 10 mil habitantes.',aj:false},
+ {id:'E2',dim:0,nome:'Médicos em postos e UBS',un:'por 10 mil hab.',dir:1,d:2,desc:'Médicos do SUS em postos e unidades básicas em dezembro.',aj:false},
+ {id:'E3',dim:0,nome:'Enfermeiros em postos e UBS',un:'por 10 mil hab.',dir:1,d:2,desc:'Enfermeiros do SUS em postos e unidades básicas em dezembro.',aj:false},
+ {id:'P1',dim:1,nome:'Sete ou mais consultas de pré-natal',un:'% dos nascidos vivos',dir:1,d:1,desc:'Quanto maior, melhor o acompanhamento da gestação.',aj:true},
+ {id:'P2',dim:1,nome:'Pré-natal iniciado no 1º trimestre',un:'% dos nascidos vivos',dir:1,d:1,desc:'Início precoce do pré-natal.',aj:true},
+ {id:'R1',dim:2,nome:'Mortalidade infantil',un:'por mil nascidos vivos',dir:-1,d:1,desc:'Óbitos antes de 1 ano. Quanto menor, melhor.',aj:true},
+ {id:'R2',dim:2,nome:'Internações por condições sensíveis à APS',un:'por 100 mil hab.',dir:-1,d:0,desc:'Internações que um bom cuidado primário poderia evitar. Quanto menor, melhor.',aj:true},
+ {id:'R3',dim:2,nome:'Mortalidade prematura por doenças crônicas',un:'por 100 mil (30–69 anos)',dir:-1,d:0,desc:'Câncer, diabetes, doenças cardiovasculares e respiratórias crônicas. O valor ajustado inclui a correção pelos óbitos de causa mal definida.',aj:true},
+ {id:'R5',dim:2,nome:'Baixo peso ao nascer',un:'% dos nascidos vivos',dir:-1,d:1,desc:'Nascidos com menos de 2.500 g. Quanto menor, melhor.',aj:true},
+];
+const IX = {E1:0,E2:1,E3:2,P1:3,P2:4,R1:5,R2:6,R3:7,R4:8,R5:9};
+const DIMS = ['Estrutura','Processo','Resultado'];
+let sel = null, cmp = null;
+
+/* ---------- busca ---------- */
+function searcher(input, box, onPick){
+  let items = [], cur = -1;
+  function render(){
+    const t = norm(input.value.trim());
+    if(!t){ box.style.display='none'; return; }
+    items = M.filter(m => m.k.includes(t)).sort((a,b)=> (a.k.startsWith(t)?0:1)-(b.k.startsWith(t)?0:1) || a.k.localeCompare(b.k)).slice(0,12);
+    box.innerHTML = items.length ? items.map((m,i)=>`<button role="option" data-i="${i}" class="${i===cur?'on':''}"><span>${m.n}</span><small>${fmt(m.i)} · ${m.q}º quintil</small></button>`).join('') : '<div style="padding:10px 14px" class="note">Nenhum município encontrado.</div>';
+    box.style.display='block';
+  }
+  input.addEventListener('input', ()=>{cur=-1; render();});
+  input.addEventListener('keydown', e=>{
+    if(box.style.display!=='block') return;
+    if(e.key==='ArrowDown'){cur=Math.min(cur+1,items.length-1); render(); e.preventDefault();}
+    else if(e.key==='ArrowUp'){cur=Math.max(cur-1,0); render(); e.preventDefault();}
+    else if(e.key==='Enter'){ const m = items[cur<0?0:cur]; if(m){ pick(m);} e.preventDefault();}
+    else if(e.key==='Escape'){ box.style.display='none'; }
+  });
+  box.addEventListener('mousedown', e=>{ const b=e.target.closest('button'); if(b){ pick(items[+b.dataset.i]); e.preventDefault(); }});
+  input.addEventListener('blur', ()=> setTimeout(()=>box.style.display='none',120));
+  function pick(m){ box.style.display='none'; input.value=''; onPick(m); }
+}
+searcher(document.getElementById('q'), document.getElementById('sugg'), m => select(m.c, true));
+document.querySelectorAll('.hint button').forEach(b => b.addEventListener('click', ()=> select(b.dataset.c, true)));
+
+/* ---------- ficha ---------- */
+function situ(m, ix, dir){
+  const v = (ix<3? m.o[ix] : m.s[ix]), med = (ix<3? D.mediana_obs[ix] : D.mediana_aj[ix]);
+  const diff = (v - med) / (Math.abs(med)||1);
+  if(Math.abs(diff) < 0.05) return '<span class="tag eq">≈ mediana</span>';
+  const better = dir*(v-med) > 0;
+  return better ? '<span class="tag up">▲ melhor que a mediana</span>' : '<span class="tag down">▼ pior que a mediana</span>';
+}
+function rankbar(m, c){
+  const pos = r => ((r-1)/852*100).toFixed(2)+'%';
+  let h = `<div class="rankbar"><div class="axis"></div><div class="ci" style="left:${pos(m.lo)};width:calc(${pos(m.hi)} - ${pos(m.lo)})" title="Intervalo provável"></div><div class="pt" style="left:${pos(m.r)}" title="${m.n}: posição ${m.r}"></div>`;
+  if(c) h += `<div class="pt cmp" style="left:${pos(c.r)}" title="${c.n}: posição ${c.r}"></div>`;
+  return h + `</div><div class="ticks"><span>1º (maior escore)</span><span>427º</span><span>853º (menor)</span></div>`;
+}
+function dimrows(m, c){
+  const sc = v => Math.max(-1.5, Math.min(1.5, v));
+  return DIMS.map((nm,k)=>{
+    const v = sc(m.d[k]), w = Math.abs(v)/1.5*50;
+    const bar = `<div class="b ${v>=0?'pos':'neg'}" style="${v>=0?`left:50%`:`left:${50-w}%`};width:${w}%"></div>`;
+    let cb = '';
+    if(c){ const cv = sc(c.d[k]), cw=Math.abs(cv)/1.5*50; cb = `<div class="b c" style="${cv>=0?`left:50%`:`left:${50-cw}%`};width:${cw}%" title="${c.n}"></div>`; }
+    return `<div class="dimrow"><span>${nm}</span><div class="dimbar"><div class="mid"></div>${bar}${cb}</div><span class="chip q${m.dq[k]}" title="Quintil na dimensão">${m.dq[k]}º q</span></div>`;
+  }).join('') + `<div class="dimlegend"><span>◀ abaixo da média de MG</span><span>acima da média ▶</span></div>`;
+}
+function indTable(m, c){
+  let rows = '';
+  [0,1,2].forEach(dim=>{
+    rows += `<tr class="grp"><td colspan="${c?6:5}">${DIMS[dim]}</td></tr>`;
+    IND.filter(x=>x.dim===dim).forEach(x=>{
+      const ix = IX[x.id];
+      const obs = fmt(m.o[ix], x.d), aj = x.aj ? fmt(m.s[ix], x.d) : '—';
+      const med = x.aj ? fmt(D.mediana_aj[ix], x.d) : fmt(D.mediana_obs[ix], x.d);
+      let cc = '';
+      if(c) cc = `<td class="num">${fmt(x.aj? c.s[ix] : c.o[ix], x.d)}</td>`;
+      let extra = '';
+      if(x.id==='R1') extra = `<small>${fmtI(m.ev[0])} óbitos em ${fmtI(m.ev[1])} nascidos vivos no triênio${m.ev[1]<1000?' — poucos eventos: veja o valor ajustado':''}.</small>`;
+      rows += `<tr><td class="ind"><b>${x.id}</b> ${x.nome}<small>${x.un} · ${x.desc}</small>${extra}</td><td class="num">${obs}</td><td class="num"><b>${aj}</b></td><td class="num">${med}</td>${cc}<td>${situ(m, ix, x.dir)}</td></tr>`;
+    });
+  });
+  return `<div class="scroll"><table><thead><tr><th>Indicador</th><th class="num">Observado</th><th class="num">Ajustado<br>(usado no índice)</th><th class="num">Mediana MG</th>${c?`<th class="num">${c.n}</th>`:''}<th>Situação</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function select(code, scroll){
+  sel = byC[code]; if(!sel) return;
+  if(cmp && cmp.c===sel.c) cmp=null;
+  history.replaceState(null,'','#'+code);
+  renderFicha(); paintMap(); drawScatter();
+  if(scroll) document.getElementById('ficha').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function renderFicha(){
+  const m = sel, c = cmp, el = document.getElementById('ficha-cheia');
+  document.getElementById('ficha-vazia').hidden = true; el.hidden = false;
+  const r4 = m.o[8];
+  el.innerHTML = `
+  <div class="muni-head"><div><h2>${m.n}</h2><div class="meta">${fmtI(m.p)} habitantes (Censo 2022) · ${PORTE[m.porte]} · código IBGE ${m.c}</div></div>
+    <button class="btn" id="share">Copiar link desta ficha</button></div>
+  <div class="cmpbox"><span class="note">Comparar com:</span>
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="cq" type="search" placeholder="${c? 'Comparando com '+c.n : 'outro município…'}" aria-label="Município para comparar"><div class="sugg" id="csugg"></div></div>
+    ${c?'<button class="btn" id="nocmp">Remover comparação</button>':''}</div>
+  <div class="grid g3">
+    <div class="kpi"><div class="lbl">Índice de APS</div><div class="val">${fmt(m.i)} <small>de 100</small></div>
+      <div style="margin-top:6px"><span class="chip q${m.q}">${m.q}º quintil</span> <span class="note">${QTXT[m.q]}</span></div>
+      ${c?`<div class="note" style="margin-top:8px">${c.n}: <b>${fmt(c.i)}</b> · ${c.q}º quintil</div>`:''}</div>
+    <div class="kpi" style="grid-column:span 1"><div class="lbl">Posição no estado</div><div class="val">${m.r}º <small>de 853</small></div>
+      ${rankbar(m,c)}
+      <div class="note">Intervalo provável: <b>${m.lo}º a ${m.hi}º</b>.${c?` ${c.n}: ${c.r}º (${c.lo}º a ${c.hi}º) — ${overlap(m,c)}`:''}</div></div>
+    <div class="kpi"><div class="lbl">Perfil por dimensão</div>${dimrows(m,c)}</div>
+  </div>
+  ${r4 > D.r4_p75 ? `<div class="alert"><b>⚠️ Alerta de registro:</b> ${fmt(r4)}% dos óbitos têm causa mal definida (no estado, 75% dos municípios ficam abaixo de ${fmt(D.r4_p75)}%). A mortalidade por doenças crônicas pode estar subestimada; por isso ela foi corrigida no valor ajustado.</div>` : `<p class="note">Óbitos com causa mal definida: ${fmt(r4)}% (qualidade do registro dentro do padrão do estado).</p>`}
+  <h3 style="margin-top:18px">Indicadores de saúde</h3>
+  ${indTable(m,c)}
+  ${ctxBlock(m,c)}
+  <p class="note">Mediana MG: valor do município do meio entre os 853. Para os indicadores de estrutura, a mediana é dos valores observados; para os demais, dos valores ajustados.</p>`;
+  document.getElementById('share').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(location.href.split('#')[0]+'#'+m.c); document.getElementById('share').textContent='Link copiado!'; };
+  searcher(document.getElementById('cq'), document.getElementById('csugg'), x => { cmp = x.c===m.c? null : x; renderFicha(); paintMap(); drawScatter(); });
+  const nb = document.getElementById('nocmp'); if(nb) nb.onclick = ()=>{ cmp=null; renderFicha(); paintMap(); drawScatter(); };
+}
+function overlap(a,b){ return (a.lo<=b.hi && b.lo<=a.hi) ? 'os intervalos se sobrepõem: a diferença não é conclusiva.' : 'os intervalos não se sobrepõem.'; }
+
+/* ---------- mapa ---------- */
+const svg = document.getElementById('map'), tip = document.getElementById('tip');
+svg.setAttribute('viewBox', `0 0 ${D.w} ${D.h}`);
+const NS = 'http://www.w3.org/2000/svg';
+const paths = {};
+M.forEach(m => { const p = document.createElementNS(NS,'path'); p.setAttribute('d', m.g); p.dataset.c = m.c; svg.appendChild(p); paths[m.c]=p; });
+let layer = 'i';
+const QC = ['','var(--q1)','var(--q2)','var(--q3)','var(--q4)','var(--q5)'];
+const XC = ['','#f6efe4','#ecd3b0','#dbab72','#c07a3a','#8f4f1d'];
+function paintMap(){
+  M.forEach(m => {
+    const p = paths[m.c];
+    let fill;
+    if(layer==='i') fill = QC[m.q];
+    else if(layer==='r4') fill = m.alert ? '#e3a23a' : 'var(--q2)';
+    else if(layer[0]==='x') fill = XC[m.xq[+layer[1]]];
+    else fill = QC[m.dq[+layer]];
+    p.style.fill = fill;
+    p.classList.toggle('sel', !!sel && sel.c===m.c);
+    p.classList.toggle('cmpsel', !!cmp && cmp.c===m.c);
+  });
+  if(sel){ svg.appendChild(paths[sel.c]); }
+  if(cmp){ svg.appendChild(paths[cmp.c]); }
+  const L = document.getElementById('legend');
+  if(layer[0]==='x'){ const x = CTX[+layer[1]];
+    L.innerHTML = x.longo + ': ' + [1,2,3,4,5].map(q=>`<span><span class="sw" style="background:${XC[q]}"></span>${q}º quintil${q===1?' (menor valor)':q===5?' (maior valor)':''}</span>`).join('') +
+      `<span class="note">${x.bom>0?'Valores maiores indicam condição mais favorável.':'Valores maiores indicam maior vulnerabilidade.'}</span>`; }
+  else if(layer==='r4') L.innerHTML =`<span><span class="sw" style="background:#e3a23a"></span>Alerta: causa mal definida acima de ${fmt(D.r4_p75)}% dos óbitos</span><span><span class="sw" style="background:var(--q2)"></span>Dentro do padrão</span>`;
+  else L.innerHTML = (layer==='i'?'Índice geral':'Dimensão '+DIMS[+layer].toLowerCase())+': ' + [1,2,3,4,5].map(q=>`<span><span class="sw" style="background:${QC[q]}"></span>${q}º quintil${q===1?' (mais baixo)':q===5?' (mais alto)':''}</span>`).join('');
+}
+svg.addEventListener('mousemove', e=>{
+  const p = e.target.closest('path'); if(!p){ tip.style.display='none'; return; }
+  const m = byC[p.dataset.c], r = svg.parentElement.getBoundingClientRect();
+  let v = layer==='i' ? `Índice ${fmt(m.i)} · ${m.q}º quintil` : layer==='r4' ? `Causa mal definida: ${fmt(m.o[8])}%` :
+          layer[0]==='x' ? `${CTX[+layer[1]].nome}: ${fmt(m.x[+layer[1]])} ${CTX[+layer[1]].un}` : `${DIMS[+layer]}: ${m.dq[+layer]}º quintil`;
+  tip.innerHTML = `<b>${m.n}</b><br>${v}`; tip.style.display='block';
+  const x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
+  tip.style.left = Math.min(x, r.width - tip.offsetWidth - 4)+'px'; tip.style.top = y+'px';
+});
+svg.addEventListener('mouseleave', ()=> tip.style.display='none');
+svg.addEventListener('click', e=>{ const p = e.target.closest('path'); if(p) select(p.dataset.c, true); });
+document.querySelectorAll('#maplayer button, #maplayer2 button').forEach(b => b.addEventListener('click', ()=>{
+  document.querySelectorAll('#maplayer button, #maplayer2 button').forEach(x=>x.classList.toggle('on', x===b)); layer=b.dataset.l; paintMap(); }));
+
+/* ---------- tabela ---------- */
+let sortK='r', sortDir=1, page=0; const PS=50;
+const get = (m,k) => k[0]==='d'&&k.length===2?m.d[+k[1]]:k[0]==='x'&&k.length===2?m.x[+k[1]]:m[k];
+function filtered(){
+  const t = norm(document.getElementById('tq').value.trim()), po = document.getElementById('tporte').value, qu = document.getElementById('tquint').value, al = document.getElementById('talert').checked;
+  return M.filter(m => (!t||m.k.includes(t)) && (!po||m.porte==po) && (!qu||m.q==qu) && (!al||m.alert))
+          .sort((a,b)=>{ const x=get(a,sortK), y=get(b,sortK); return (typeof x==='string'? x.localeCompare(y,'pt-BR') : x-y)*sortDir; });
+}
+function renderTable(){
+  const rows = filtered(), n = rows.length, pages = Math.max(1, Math.ceil(n/PS)); page = Math.min(page, pages-1);
+  const sl = rows.slice(page*PS, page*PS+PS);
+  const sg = v => (v>0?'+':'')+fmt(v,2);
+  document.querySelector('#tbl tbody').innerHTML = sl.map(m=>`<tr data-c="${m.c}"><td>${m.n}${m.alert?' <span title="Alerta no registro de óbitos">⚠️</span>':''}</td><td class="num">${fmtI(m.p)}</td><td class="num"><b>${fmt(m.i)}</b></td><td><span class="chip q${m.q}">${m.q}º</span></td><td class="num">${m.r}º <span class="note">(${m.lo}–${m.hi})</span></td><td class="num">${sg(m.d[0])}</td><td class="num">${sg(m.d[1])}</td><td class="num">${sg(m.d[2])}</td>${[0,1,2,3].map(j=>`<td class="num ctx">${fmt(m.x[j])}</td>`).join('')}</tr>`).join('') || '<tr><td colspan="12" class="note">Nenhum município com esses filtros.</td></tr>';
+  const showC = document.getElementById('tctx').checked;
+  document.querySelectorAll('#tbl .ctx').forEach(e => e.style.display = showC ? '' : 'none');
+  document.getElementById('pinfo').textContent = `${fmtI(n)} municípios · página ${page+1} de ${pages}`;
+  document.getElementById('prev').disabled = page===0; document.getElementById('next').disabled = page>=pages-1;
+  document.querySelectorAll('#tbl th').forEach(th => th.querySelector('.ar').textContent = th.dataset.k===sortK ? (sortDir>0?'▲':'▼') : '');
+}
+['tq','tporte','tquint','talert','tctx'].forEach(id => document.getElementById(id).addEventListener('input', ()=>{page=0; renderTable();}));
+document.querySelectorAll('#tbl th').forEach(th => th.addEventListener('click', ()=>{ const k=th.dataset.k; if(sortK===k) sortDir*=-1; else {sortK=k; sortDir = (k==='n'||k==='r')?1:-1;} renderTable(); }));
+document.querySelector('#tbl tbody').addEventListener('click', e=>{ const tr=e.target.closest('tr[data-c]'); if(tr) select(tr.dataset.c, true); });
+document.getElementById('prev').onclick=()=>{page--; renderTable();}; document.getElementById('next').onclick=()=>{page++; renderTable();};
+/* ---------- índice × contexto ---------- */
+const CTX = [
+  {nome:'Analfabetismo', un:'%', longo:'Analfabetismo, 15 anos ou mais (%)', key:'analfabetismo', bom:-1},
+  {nome:'CadÚnico', un:'por 100 hab.', longo:'Inscritos no CadÚnico por 100 residentes', key:'cadunico', bom:-1},
+  {nome:'Saneamento', un:'%', longo:'Cobertura média de água, esgoto e coleta de lixo (%)', key:'saneamento', bom:1},
+  {nome:'Baixa renda', un:'%', longo:'Moradores com até ½ salário mínimo per capita (%)', key:'baixa_renda', bom:-1},
+];
+function spearman(a,b){
+  const rk = v => { const o=v.map((x,i)=>[x,i]).sort((p,q)=>p[0]-q[0]); const r=new Array(v.length); let i=0;
+    while(i<o.length){ let j=i; while(j+1<o.length && o[j+1][0]===o[i][0]) j++; const avg=(i+j)/2+1; for(let k=i;k<=j;k++) r[o[k][1]]=avg; i=j+1; } return r; };
+  const x=rk(a), y=rk(b), n=x.length, mx=x.reduce((s,v)=>s+v,0)/n, my=y.reduce((s,v)=>s+v,0)/n;
+  let sxy=0,sx=0,sy=0; for(let i=0;i<n;i++){ sxy+=(x[i]-mx)*(y[i]-my); sx+=(x[i]-mx)**2; sy+=(y[i]-my)**2; }
+  return sxy/Math.sqrt(sx*sy);
+}
+const PC = ['','#7fb7a8','#4f9a87','#2f7d6b','#d08a3c','#b4532a'];
+function drawScatter(){
+  const xs = +document.getElementById('sx').value, yv = document.getElementById('sy').value, byP = document.getElementById('sporte').checked;
+  const gy = m => yv==='i' ? m.i : m.d[+yv];
+  const X = M.map(m=>m.x[xs]), Y = M.map(gy);
+  const W=760,H=380,L=56,R=16,T=14,B=46;
+  const x0=Math.min(...X), x1=Math.max(...X), y0=Math.min(...Y), y1=Math.max(...Y);
+  const sx = v => L + (v-x0)/(x1-x0||1)*(W-L-R), sy = v => H-B - (v-y0)/(y1-y0||1)*(H-T-B);
+  let g = '';
+  for(let k=0;k<=5;k++){ const vx=x0+(x1-x0)*k/5, vy=y0+(y1-y0)*k/5;
+    g += `<line x1="${sx(vx)}" x2="${sx(vx)}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><text x="${sx(vx)}" y="${H-B+16}" font-size="11" text-anchor="middle" fill="var(--muted)">${fmt(vx,0)}</text>`;
+    g += `<line x1="${L}" x2="${W-R}" y1="${sy(vy)}" y2="${sy(vy)}" stroke="var(--line)"/><text x="${L-6}" y="${sy(vy)+4}" font-size="11" text-anchor="end" fill="var(--muted)">${fmt(vy, yv==='i'?0:1)}</text>`; }
+  if(yv!=='i' && y0<0 && y1>0) g += `<line x1="${L}" x2="${W-R}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--muted)" stroke-dasharray="4 3"/>`;
+  g += `<text x="${(L+W-R)/2}" y="${H-8}" font-size="12" text-anchor="middle" fill="var(--ink)">${CTX[xs].longo}</text>`;
+  g += `<text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" font-size="12" text-anchor="middle" fill="var(--ink)">${yv==='i'?'Índice de APS (0 a 100)':'Dimensão '+DIMS[+yv].toLowerCase()+' (escore z)'}</text>`;
+  M.forEach(m=>{ if((sel&&m.c===sel.c)||(cmp&&m.c===cmp.c)) return;
+    g += `<circle cx="${sx(m.x[xs]).toFixed(1)}" cy="${sy(gy(m)).toFixed(1)}" r="3" fill="${byP?PC[m.porte]:'var(--accent2)'}" fill-opacity=".55" data-c="${m.c}"><title>${m.n}</title></circle>`; });
+  [[cmp,'#f08a5d'],[sel,'#d1372a']].forEach(([m,c])=>{ if(!m) return;
+    const cx=sx(m.x[xs]), cy=sy(gy(m));
+    g += `<circle cx="${cx}" cy="${cy}" r="7" fill="${c}" stroke="#fff" stroke-width="2" data-c="${m.c}"><title>${m.n}</title></circle><text x="${cx+10}" y="${cy-8}" font-size="12" font-weight="700" fill="${c}">${m.n}</text>`; });
+  const S = document.getElementById('scatter'); S.innerHTML = g;
+  const rho = spearman(X,Y);
+  const forca = Math.abs(rho)<0.1?'praticamente nula':Math.abs(rho)<0.3?'fraca':Math.abs(rho)<0.5?'moderada':'forte';
+  document.getElementById('srho').innerHTML = `Correlação de Spearman nesta combinação: <b>${fmt(rho,3)}</b> (relação ${forca}${Math.abs(rho)>=0.1?(rho>0?', positiva':', negativa'):''}).`+
+    (byP ? ' Cores: ' + [1,2,3,4,5].map(p=>`<span style="color:${PC[p]}">●</span> ${PORTE[p]}`).join(' · ') : '');
+}
+document.getElementById('scatter').addEventListener('click', e=>{ const c=e.target.closest('circle'); if(c) select(c.dataset.c, true); });
+['sx','sy','sporte'].forEach(id=>document.getElementById(id).addEventListener('input', drawScatter));
+(function assocTable(){
+  const A = D.assoc, leit = (r,p) => {
+    const f = v => Math.abs(v)<0.1?'quase nula':Math.abs(v)<0.3?'fraca':'moderada';
+    return `Relação ${f(r)} sem ajuste; ${f(p)} entre municípios de mesmo porte.`;
+  };
+  let h = '';
+  CTX.forEach(c=>{ const [r,p]=A.indice[c.key]; h += `<tr><td>Índice × ${c.nome}</td><td class="num">${fmt(r,3)}</td><td class="num">${fmt(p,3)}</td><td class="note">${leit(r,p)}</td></tr>`; });
+  [['estrutura','Estrutura'],['processo','Processo'],['resultado','Resultado']].forEach(([k,n])=>{ const [r,p]=A.dims_renda[k];
+    h += `<tr><td>${n} × Baixa renda</td><td class="num">${fmt(r,3)}</td><td class="num">${fmt(p,3)}</td><td class="note">${r>0?'Mais baixa renda, mais '+n.toLowerCase()+' cadastrada por habitante.':'Mais baixa renda, '+n.toLowerCase()+' menos favorável.'}</td></tr>`; });
+  document.querySelector('#assoc tbody').innerHTML = h;
+})();
+
+/* contexto na ficha */
+function ctxBlock(m, c){
+  return `<h3 style="margin-top:18px">Contexto socioeconômico <span class="note" style="font-weight:400">(não entra no índice; ajuda a interpretar)</span></h3>
+  <div class="scroll"><table><thead><tr><th>Indicador de contexto</th><th class="num">${m.n}</th>${c?`<th class="num">${c.n}</th>`:''}<th class="num">Mediana MG</th><th>Situação</th></tr></thead><tbody>${
+    CTX.map((x,j)=>{ const v=m.x[j], med=D.mediana_ctx[j], better = x.bom*(v-med)>0, eq=Math.abs(v-med)/(Math.abs(med)||1)<0.05;
+      return `<tr><td>${x.longo}</td><td class="num"><b>${fmt(v)}</b></td>${c?`<td class="num">${fmt(c.x[j])}</td>`:''}<td class="num">${fmt(med)}</td><td>${eq?'<span class="tag eq">≈ mediana</span>':better?'<span class="tag up">▲ condição mais favorável</span>':'<span class="tag down">▼ condição menos favorável</span>'}</td></tr>`; }).join('')
+  }</tbody></table></div>`;
+}
+
+paintMap(); renderTable(); drawScatter();
+const h = location.hash.slice(1); if(byC[h]) select(h, false);
+})();
+</script>
+</body>
+</html>
